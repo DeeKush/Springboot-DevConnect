@@ -7,6 +7,7 @@ import java.util.List;
 public class Developer {
     private Long id;
     private String name;
+    private String phoneNumber;
     private String email;
     private String bio;
     private String city;
@@ -21,10 +22,10 @@ public class Developer {
         createdAt = LocalDateTime.now();
     }
 
-    public Developer(Long id, String name, String email) {
-        this.id = id;
+    public Developer(String name, String email, String phoneNumber) {
         this.name = name;
         this.email = email;
+        this.phoneNumber = phoneNumber;
         this.skills = new ArrayList<>();
         createdAt = LocalDateTime.now();
     }
@@ -122,5 +123,13 @@ public class Developer {
 
     public void setCity(String city) {
         this.city = city;
+    }
+
+    public void setPhoneNumber(String phoneNumber) {
+        this.phoneNumber = phoneNumber;
+    }
+
+    public String getPhoneNumber() {
+        return phoneNumber;
     }
 }
