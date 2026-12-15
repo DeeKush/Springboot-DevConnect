@@ -1,6 +1,6 @@
-# DevConnect Â· Spring Boot Lab 01
+# DevConnect · Spring Boot Lab 01
 
-**Deepak Kushwaha** Â· 25BCS10083 Â· 2029 Group C
+**Deepak Kushwaha** · 25BCS10083 · 2029 Group C
 
 The API manages developer profiles and projects. Projects have one owner and can have multiple members.
 
@@ -36,7 +36,7 @@ List and search requests return `[]` when there are no matches. Unknown records,
 
 ### Developer fields
 
-POST and PUT require `name`, `email`, `phoneNumber`, `bio` and `yearsOfExperience` (0â€“60). Optional fields are `city`, `skills` (an array of skill names), `githubUrl` and `linkedInUrl`. Email addresses are stored in lowercase and checked for duplicates without regard to case.
+POST and PUT require `name`, `email`, `phoneNumber`, `bio` and `yearsOfExperience` (0–60). Optional fields are `city`, `skills` (an array of skill names), `githubUrl` and `linkedInUrl`. Email addresses are stored in lowercase and checked for duplicates without regard to case.
 
 Responses include these fields plus `id`, `createdAt` and `updatedAt`. The server assigns the ID and timestamps. `updatedAt` starts as `null`.
 
@@ -71,3 +71,20 @@ Responses include these fields plus the server-generated `projectId` and `projec
 ### PUT and PATCH
 
 PUT replaces all writable fields. Omitted optional text fields become `null` and omitted lists become empty. PATCH leaves omitted fields and explicit `null` values unchanged. A list in a PATCH replaces the whole list. Send `[]` to clear it. Both methods preserve each record's ID and creation timestamp.
+
+## API request checklist
+
+Use the sample JSON above and substitute the IDs returned by your own API.
+
+1. POST two developers with distinct emails and phone numbers. For the second one, change the example's name, email and phone. Save the returned IDs. GET the developer list and each developer by ID.
+2. POST a project using the first developer as owner and the second one as member. GET the project list and the new project by ID. Check that the response contains IDs for its owner and members.
+3. PUT the first developer with a changed name and the other required fields. PUT the project with a changed title and all required fields. Check that the IDs and creation timestamps match the POST responses.
+4. PATCH the first developer with `{"city":"Pune","bio":null}` and the project with `{"projectDescription":"Adds reminders","gitHubUrl":null}`. GET both records and check that only the supplied non-null fields changed, along with the developer's update timestamp.
+5. Search both modules for a saved skill in a different case, then search for an unused skill and expect `[]`. Query projects by each developer ID and confirm one result per project.
+6. Check `404` for unknown developer and project IDs. Try a duplicate email or phone number and expect `409`. Try to PATCH a project with an unknown owner or member ID and confirm a subsequent GET returns the previous project data.
+7. PATCH the project with `{"memberIds":[]}`. The former member should stop seeing that project in their project lookup. The owner should still see it.
+8. Stop and restart the app with the same database configuration. GET the records again and verify the changes survived.
+
+## Verification performed
+
+The Maven build and Spring Boot context test passed on Java 17. File-backed H2 and PostgreSQL 18 each passed 46 live HTTP checks across both modules. The checks covered DTO response fields, duplicate contacts, missing records, owner and member lookups, and persistence after restarting the app.
